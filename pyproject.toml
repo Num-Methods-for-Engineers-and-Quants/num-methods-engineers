@@ -12,4 +12,11 @@ dependencies = [
     "pandas>=3.1.1",
     "seaborn>=0.13.2",
     "spyder-kernels>=3.1.7",
+    "sympy>=1.14.0",
+]
+
+[dependency-groups]
+dev = [
+    "pyright>=1.1.414",
+    "pytest>=9.2.0",
 ]
