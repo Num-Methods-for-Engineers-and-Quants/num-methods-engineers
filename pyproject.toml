@@ -1,7 +1,7 @@
 [project]
 name = "num-methods-engineering"
 version = "0.1.0"
-description = "Add your description here"
+description = "Applied numerical methods, mathematical modeling, and computational engineering research using Python."
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
@@ -19,4 +19,36 @@ dependencies = [
 dev = [
     "pyright>=1.1.414",
     "pytest>=9.2.0",
+    "ruff>=0.17.6",
 ]
+
+# ============================================================
+# Ruff Configuration
+# ============================================================
+
+[tool.ruff]
+target-version = "py312"
+line-length = 88
+
+[tool.ruff.lint]
+select = [
+    "F",    # Pyflakes: logical errors and unused variables
+    "E",    # Pycodestyle: PEP 8 errors
+    "W",    # Pycodestyle: PEP 8 warnings
+    "B",    # Flake8-bugbear: common programming bugs
+    "I",    # Isort: import organization
+    "UP",   # Pyupgrade: modern Python conventions
+    "NPY",  # NumPy-specific checks
+]
+
+ignore = [
+    "E501", # Line length
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "auto"

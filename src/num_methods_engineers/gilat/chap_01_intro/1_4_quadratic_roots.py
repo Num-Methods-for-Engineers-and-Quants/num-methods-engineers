@@ -1,13 +1,10 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
-Created on Mon Nov 30 01:10:25 2026
+Created on Mon Nov 30 01:10:25 2026.
 
 @author: brice-nelson
-"""
+-------------------------------------
 
-
-"""
 Title: Quadratic Root Algorithm
 Author: Brice Nelson, PE
 Date: November 30, 2026
@@ -65,11 +62,12 @@ Simplifications:
     an analytical or numerical solution.
 
 Solution Approach:
-    Analytical or numerical.
+    Analytical - use of sympy.
+    numerical - numerical algorithm.
 
 
 3. PROGRAMMING (NUMERICAL SOLUTION)
-----------------------------------
+-----------------------------------
 Numerical Method:
     - Use sympy to transpose symbolic equation to numeric values.
     - Create function to determine discriminant
@@ -81,7 +79,7 @@ Method Selection:
     accuracy, computational time, and complexity.
 
 Algorithm:
-    1. 
+    1.
     2.
     3.
 

@@ -1,7 +1,7 @@
-# Git attributes for the gitbash project
+# Git attributes for numerical methods and scientific computing
 
 # Normalize line endings
-* text=auto
+* text=auto eol=lf
 
 # Repository configuration files must use LF
 .gitattributes text eol=lf
@@ -22,6 +22,11 @@
 *.json text eol=lf
 *.ini text eol=lf
 *.cfg text eol=lf
+
+# Dependency lock files
+uv.lock text eol=lf
+poetry.lock text eol=lf
+Pipfile.lock text eol=lf
 
 # Shell scripts
 *.sh text eol=lf
