@@ -1,18 +1,16 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
 Created on Sat Nov 28 17:46:25 2026
 
 @author: brice-nelson
 """
-import sympy as sp
+
 from collections.abc import Callable
 
+import sympy as sp
 
-def create_function(
-    expression: str,
-    variable: str
-) -> Callable[[float], float]:
+
+def create_function(expression: str, variable: str) -> Callable[[float], float]:
     """
     Convert a mathematical expression into a callable Python
     function.
@@ -34,19 +32,13 @@ def create_function(
     symbol = sp.Symbol(variable)
     symbolic_expression = sp.sympify(expression)
 
-    function = sp.lambdify(
-        symbol,
-        symbolic_expression,
-        modules="math"
-    )
+    function = sp.lambdify(symbol, symbolic_expression, modules="math")
 
     return function
 
 
 def derivatives(
-    function: Callable[[float], float],
-    x: float,
-    h: float = 0.0001
+    function: Callable[[float], float], x: float, h: float = 0.0001
 ) -> tuple[float, float]:
     """
     Approximate the first and second derivatives of a mathematical
@@ -94,12 +86,10 @@ def derivatives(
     f_backward = function(x_backward)
 
     # Calculate the first derivative.
-    first_derivative = (f_forward - f_backward) / (2*h)
+    first_derivative = (f_forward - f_backward) / (2 * h)
 
     # Calculate the second derivative.
-    second_derivative = (
-        f_forward - 2*f_center + f_backward
-    ) / h**2
+    second_derivative = (f_forward - 2 * f_center + f_backward) / h**2
 
     return first_derivative, second_derivative
 
@@ -115,6 +105,7 @@ if __name__ == "__main__":
 
     first, second = derivatives(function, x, h)
 
+    print("")
     print(f"Expression: {expression}")
     print(f"Evaluation point: {x}")
     print(f"First derivative: {first:.6f}")

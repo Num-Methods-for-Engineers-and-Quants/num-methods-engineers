@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
 Created on Wed Nov 25 02:28:06 2026
 
@@ -32,7 +31,7 @@ with open(filename, "a", encoding="utf-8") as file:
     file.write("Drawdown: 18.68 ft\n")
 
 # Read and display the complete file.
-with open(filename, "r", encoding="utf-8") as file:
+with open(filename, encoding="utf-8") as file:
     contents = file.read()
 
 print(contents)
