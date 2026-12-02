@@ -84,13 +84,14 @@ Algorithm:
     3.
 
 Inputs:
-    -
+    - Coefficients a, b, & c
 
 Expected Outputs:
-    -
+    - roots x_1 and x_2
+    - Undefined
 
 Computational Limitations:
-    -
+    - If discriminant is less than zero, then the roots are undefined.
 
 
 4. INTERPRETATION OF THE SOLUTION
@@ -126,12 +127,62 @@ Conclusion:
 # =============================================
 
 # %% Imports
+import numpy as np
+import sympy as sp
+from collections.abc import Callable
 
 # %% Constants and Input Parameters
+
 
 # %% Governing Equations
 
 # %% Numerical Method
+def create_expression(expression: str, variable: str) -> Callable[[float], float]:
+    """
+    Create a numerical expression from a string.
+
+    Parameters
+    ----------
+    expression : str
+        Inputed expression.
+    variable : str
+        Independent variable.
+
+    Returns
+    -------
+    Callable[[float], float, float]
+        Coeffiecients a, b, c.
+    """
+    symbol = sp.Symbol(variable)
+    symbolic_expression = sp.sympify(expression)
+    function = sp.lambdify(symbol, symbolic_expression, modules="math")
+    
+    return function
+
+def calculate_roots(
+    a: float,
+    b: float,
+    c: float,
+) -> tuple[float, float]:
+    """
+    Calculates roots of an expression at .
+
+    Parameters
+    ----------
+    a : float
+        DESCRIPTION.
+    b : float
+        DESCRIPTION.
+    c : float
+        DESCRIPTION.
+
+    Returns
+    -------
+    float
+        DESCRIPTION.
+    float
+        DESCRIPTION.
+    """
 
 # %% Execute Solution
 
