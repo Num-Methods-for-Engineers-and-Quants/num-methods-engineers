@@ -79,9 +79,14 @@ Method Selection:
     accuracy, computational time, and complexity.
 
 Algorithm:
-    1.
-    2.
-    3.
+    1. Accept coefficients a, b, and c.
+    2. Verify that coefficient a is nonzero.
+    3. Calculate the discriminant.
+    4. Evaluate the discriminant:
+        a. D < 0: Raise ValueError.
+        b. D = 0: Calculate and return the repeated root.
+        c. D > 0: Calculate and return both real roots.
+    5. Return the calculated roots as a tuple.
 
 Inputs:
     - Coefficients a, b, & c
@@ -127,9 +132,7 @@ Conclusion:
 # =============================================
 
 # %% Imports
-import numpy as np
 import sympy as sp
-from collections.abc import Callable
 
 # %% Constants and Input Parameters
 
@@ -137,56 +140,116 @@ from collections.abc import Callable
 # %% Governing Equations
 
 # %% Numerical Method
-def create_expression(expression: str, variable: str) -> Callable[[float], float]:
-    """
-    Create a numerical expression from a string.
-
-    Parameters
-    ----------
-    expression : str
-        Inputed expression.
-    variable : str
-        Independent variable.
-
-    Returns
-    -------
-    Callable[[float], float, float]
-        Coeffiecients a, b, c.
-    """
-    symbol = sp.Symbol(variable)
-    symbolic_expression = sp.sympify(expression)
-    function = sp.lambdify(symbol, symbolic_expression, modules="math")
-    
-    return function
 
 def calculate_roots(
     a: float,
     b: float,
     c: float,
-) -> tuple[float, float]:
+) -> tuple[float, ...]:
     """
-    Calculates roots of an expression at .
+    Calculates roots of a quadratic expression.
 
     Parameters
     ----------
     a : float
-        DESCRIPTION.
+        Constant on the x^2 variable.
     b : float
-        DESCRIPTION.
+        Constant on the x variable.
     c : float
-        DESCRIPTION.
+        Stand alone constant.
 
     Returns
     -------
-    float
-        DESCRIPTION.
-    float
-        DESCRIPTION.
+    tuple[float, ...]
+        One root if the discriminant is zero or two distinct
+        roots if the discriminant is positive.
+    
+    Raises
+    ------
+    ValueError
+        If a is zero or the discriminant is negative.
     """
+    
+    # Validate quadratic coefficient
+    if a == 0:
+        raise ValueError("Coefficient a must be nonzero.")
+
+    # Calculate discriminant
+    discriminant = b**2 - 4 * a * c
+
+    # Validate discriminant
+    if discriminant < 0:
+        raise ValueError("The equation has no real roots.")
+    
+    # Calculate repeated root
+    if discriminant == 0:
+        single_root = -b / (2 * a)
+        return (single_root,)
+
+    # Calculate two distinct roots    
+    x_1 = (- b + (discriminant)**0.5) / (2 * a)
+    x_2 = (- b - (discriminant)**0.5) / (2 * a)
+    
+    return x_1, x_2
+    
+    
 
 # %% Execute Solution
 
 # %% Verification and Error Analysis
+
+def quadratic_root_verify(
+    a: float,
+    b: float,
+    c: float,
+) -> tuple[list[sp.Expr], tuple[float, ...]]:
+    """
+    Calculate analytical and computational roots for comparison.
+
+    Parameters
+    ----------
+    a : float
+        Coefficient of the quadratic term.
+    b : float
+        Coefficient of the linear term.
+    c : float
+        Constant term.
+
+    Returns
+    -------
+    analytical_roots : list[sp.Expr]
+        Analytical roots calculated using SymPy.
+    computed_roots : tuple[float, ...]
+        Real roots calculated using the quadratic root algorithm.
+
+    Raises
+    ------
+    ValueError
+        If a is zero or the discriminant is negative.
+    """
+    # Validate quadratic coefficient
+    if a == 0:
+        raise ValueError("Coefficient a must be nonzero.")
+
+    # Calculate discriminant
+    discriminant = b**2 - 4 * a * c
+
+    # Validate discriminant
+    if discriminant < 0:
+        raise ValueError("The equation has no real roots.")
+    
+    # Verification
+    x = sp.Symbol("x")
+
+    equation = a * x**2 + b * x + c
+
+    analytical_roots = sp.solve(equation, x)
+    computed_roots = calculate_roots(a, b, c)
+
+    print(f"Analytical roots: {analytical_roots}")
+    print(f"Computed roots: {computed_roots}")
+
+    return analytical_roots, computed_roots
 
 # %% Visualization
 
