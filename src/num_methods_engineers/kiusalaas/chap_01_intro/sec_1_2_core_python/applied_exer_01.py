@@ -40,6 +40,9 @@ results = {
 }
 """
 
+# %% imports
+import numpy as np
+
 # %% Parameters
 parameters = {
     "diameter_ft": 8.0,
@@ -57,16 +60,37 @@ def calculate_fill_time(
     parameters: dict[str, float],
 ) -> dict[str, float | int]:
     """
-    SUMMARY.
+    Given design parameters, calculates wet well fill time and returns the final depth
+    and elasped time to fill.
 
     Parameters
     ----------
     parameters : dict[str, float]
-        DESCRIPTION.
+        Contains the design parameters:
+            wet well diameter (float)
+            initial water depth (float)
+            pump activation depth (float)
+            influent flow rate (float)
+            time step (float)
 
     Returns
     -------
     dict[str, float | int]
-        DESCRIPTION.
+        elasped time (float)
+        final water depth (float)
+
+    Assumptions
+    -----------
+    1. wet well is cylindrical.
+    2. the influent rate is constant.
+    3. no wastewater is discharged during filling.
+    4. the cross-sectional area remains constant.
     """
-    pass
+
+    # calculations
+    area_sf = np.pi * parameters["diameter_ft"] ** 2 / 4
+    volume_per_step_ft3 = parameters["influent_flow_cfs"] * parameters["time_step_sec"]
+    water_depth_change_ft = volume_per_step_ft3 / area_sf
+
+
+results = calculate_fill_time(parameters)
