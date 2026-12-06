@@ -81,12 +81,12 @@ $$
 
 Develop a function named `calculate_fill_time` that:
 
-1. Accepts the five design parameters as arguments.
+1. Accepts the five design parameters as a dictionary.
 2. Calculates the wet well cross-sectional area.
 3. Initializes the elapsed time and current water depth.
 4. Uses a `while` loop to calculate the increase in depth, update the current depth, and increment elapsed time.
 5. Terminates when the pump activation depth is reached or exceeded.
-6. Returns the elapsed time and final water depth as a tuple.
+6. Returns the elapsed time and final water depth as a dictionary.
 
 Use appropriate type hints, a NumPy-style docstring, and basic input validation. Ensure the diameter, influent flow rate and time step are positive to prevent invalid calculations or a nonterminating filling simulation. Require nonnegative depths.
 
@@ -144,7 +144,7 @@ Observe how the time step affects the accuracy of the calculated pump activation
 - [ ] Calculate cross-sectional area.
 - [ ] Initialize simulation variables.
 - [ ] Implement `while` loop.
-- [ ] Return results as a tuple.
+- [ ] Return results as a dictionary.
 - [ ] Verify against analytical solution.
 - [ ] Investigate time-step sensitivity (optional).
 
