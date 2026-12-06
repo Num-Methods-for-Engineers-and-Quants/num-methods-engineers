@@ -6,7 +6,7 @@ Created on Sun Dec  6 02:43:46 2026
 @author: brice-nelson
 """
 
-# Strings
+# %% Strings
 
 # Split command
 
@@ -82,6 +82,11 @@ def calculate_statistics(data: list[int | float]) -> tuple[int | float,...]:
     mean = total / len(data)
     
     return maximum, minimum, mean
+
+# unpacking essentially assigns variables to returns.
+# maximum, minimum, mean = calculate_statistics(data)
+
+# This assigns the three as separate variables, but they can be overwritten if duplicated later in the program.
 
 
     
