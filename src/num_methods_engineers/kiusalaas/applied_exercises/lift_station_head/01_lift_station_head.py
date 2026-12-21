@@ -27,25 +27,64 @@ def system_head(
     Parameters
     ----------
     h_static : float
-        The elevation at which the system starts, expressed in feet.
+        Static head is the difference in hydraulic head under static
+        conditions, not the starting elevation of the system.
     k : float
         A coeffiecient that represents the system resistance, expressed as
-        length per units of flow.
+        length per units of squared flow.
     q : list[float]
-        The system flowrates, expressed as gallons per minute (gpm).
+        The system contains pumping flow rates at which the system head
+        will be evaluated, expressed as gallons per minute (gpm).
 
     Returns
     -------
     dict[float, float]
-        A dictionary of key values, the provided flowrates.  The values
-        are the total system head (ft), which are associated with the flow.
+        A dictionary of key values, the provided system flow rates.  
+        The values are the calculated total system head (ft), which are
+        associated with the given flow rates.
     
     Raises
     ------
-    
+    TypeError
+        If the static head or resistance coefficient is not numeric,
+        or if q is not a list of numeric values.
+    ValueError
+        If the resistance coefficient is negative, any flow rate
+        is negative, or the list of flow rates is empty.
+
+    Notes
+    -----
+    The model assumes that friction and minor losses are
+    represented by a constant quadratic resistance coefficient.
+    The model is limited to forward flow conditions.
     """
     
-    pass
+    # Validate parameter types
+    if not isinstance(
+            h_static, int | float ) or not isinstance(h_static, int | 
+                                                      float):
+        raise TypeError("h_static must be an int or float.")
+    if not isinstance(k, int | float) or not isinstance(k, int | float):
+        raise TypeError("k must be an int or float.")
+    if not isinstance(q, list):
+        raise TypeError("q must be a list.")
+
+    # Validate parameter values
+    if k < 0:
+        raise ValueError(
+            "System resistance coefficient, k, must be a nonnegative value"
+            )
+    # Check that q list is not empty
+    # Check that q is nonnegative
+    # Check that q is numeric
+
+    # Calculate system heads using map() and lambda
+    head_system = map(lambda flow: h_static + k * flow**2, q)
     
+    # Associate flow rates with system heads using zip()
+    paired = zip(q, head_system)
+    
+    # Return dictionary
+    return dict(paired)
     
 

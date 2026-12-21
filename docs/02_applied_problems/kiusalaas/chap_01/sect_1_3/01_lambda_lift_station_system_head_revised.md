@@ -150,3 +150,93 @@ q = operating_point(25.0, 0.00004, 0.0, 2000.0)
 -   Could a nested regular function replace the lambda? What would be the trade-off?
 
 The lambda inside `operating_point` is useful because it adapts the existing functions into a single-variable callable for the solver. A lambda inside `system_head` is also valid, but is redundant for this simple calculation. Both approaches are worth comparing as a learning exercise.
+
+## Verification Tests
+
+### 1. Valid Input Tests
+
+Verify that the `system_head()` function correctly calculates the total
+system head for a range of valid hydraulic conditions.
+
+| Test ID | Static Head (ft) | Resistance Coefficient | Flow Rates (gpm) | Expected Result |
+| --- | ---: | ---: | --- | --- |
+| VT-01 | 25 | 0.00004 | `[0]` | `{0: 25.0}` |
+| VT-02 | 25 | 0.00004 | `[500, 1000]` | `{500: 35.0, 1000: 65.0}` |
+| VT-03 | 25 | 0.00004 | `[500, 750, 1000, 1250, 1500]` | `{500: 35.0, 750: 47.5, 1000: 65.0, 1250: 87.5, 1500: 115.0}` |
+| VT-04 | 25 | 0 | `[500, 1000]` | `{500: 25.0, 1000: 25.0}` |
+| VT-05 | -10 | 0.00004 | `[1000]` | `{1000: 30.0}` |
+| VT-06 | 0 | 0.00004 | `[1000]` | `{1000: 40.0}` |
+
+### 2. Invalid Input Tests
+
+Verify that the function raises the appropriate exceptions when
+invalid parameters are provided.
+
+| Test ID | Static Head | Resistance Coefficient | Flow Rates | Expected Exception |
+| --- | --- | --- | --- | --- |
+| VT-07 | 25 | -0.00004 | `[500]` | `ValueError` |
+| VT-08 | 25 | 0.00004 | `[-500]` | `ValueError` |
+| VT-09 | 25 | 0.00004 | `[]` | `ValueError` |
+| VT-10 | 25 | 0.00004 | `["500"]` | `TypeError` |
+| VT-11 | `"25"` | 0.00004 | `[500]` | `TypeError` |
+| VT-12 | 25 | `"0.00004"` | `[500]` | `TypeError` |
+| VT-13 | 25 | 0.00004 | `500` | `TypeError` |
+| VT-14 | 25 | 0.00004 | `[500, "1000"]` | `TypeError` |
+| VT-15 | 25 | 0.00004 | `[500, -1000]` | `ValueError` |
+
+### 3. Hydraulic Verification Criteria
+
+The calculated results should satisfy the following hydraulic
+relationships:
+
+- At zero flow, the total system head equals the static head.
+- At zero system resistance, the total system head remains constant
+  regardless of flow rate.
+- Negative static head is permitted.
+- Negative system resistance is not permitted.
+- Negative flow rates are outside the scope of this model.
+- For a positive resistance coefficient, system head increases
+  quadratically with flow rate.
+- Doubling the flow rate quadruples the friction head, not the
+  total system head.
+
+### 4. Numerical Accuracy
+
+Floating-point calculations may introduce small rounding errors.
+Use `math.isclose()` to compare calculated values against expected
+results.
+
+Recommended tolerances:
+
+| Parameter | Value |
+| --- | ---: |
+| Relative tolerance (`rel_tol`) | `1e-9` |
+| Absolute tolerance (`abs_tol`) | `1e-9` |
+
+Example:
+
+```python
+from math import isclose
+
+assert isclose(
+    calculated_value,
+    expected_value,
+    rel_tol=1e-9,
+    abs_tol=1e-9
+)
+```
+
+### 5. Acceptance Criteria
+
+The function is considered successfully implemented when:
+
+- [ ] All valid input tests produce the expected results.
+- [ ] All invalid input tests raise the appropriate exceptions.
+- [ ] All calculated results satisfy the hydraulic relationships.
+- [ ] The returned object is a dictionary.
+- [ ] Each dictionary key represents a provided flow rate.
+- [ ] Each dictionary value represents the corresponding system head.
+- [ ] The function uses an inline lambda expression with `map()`.
+- [ ] The function uses `zip()` to associate flow rates with system heads.
+- [ ] Calculated values satisfy the specified numerical tolerances.
+- [ ] The implementation is consistent with the function docstring.
