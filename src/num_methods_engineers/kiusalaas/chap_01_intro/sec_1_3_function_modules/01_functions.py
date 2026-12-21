@@ -3,6 +3,8 @@
 Created on Sat Nov 28 17:46:25 2026
 
 @author: brice-nelson
+-----------------------------------
+Concepts: Functions and Modules, page 16
 """
 
 from collections.abc import Callable
@@ -10,7 +12,9 @@ from collections.abc import Callable
 import sympy as sp
 
 
-def create_function(expression: str, variable: str) -> Callable[[float], float]:
+def create_function(
+        expression: str, 
+        variable: str) -> Callable[[float], float]:
     """
     Convert a mathematical expression into a callable Python
     function.
@@ -38,8 +42,8 @@ def create_function(expression: str, variable: str) -> Callable[[float], float]:
 
 
 def derivatives(
-    function: Callable[[float], float], x: float, h: float = 0.0001
-) -> tuple[float, float]:
+    function: Callable[[float], float], 
+    x: float, h: float = 0.0001) -> tuple[float, float]:
     """
     Approximate the first and second derivatives of a mathematical
     function using the central finite difference method.
