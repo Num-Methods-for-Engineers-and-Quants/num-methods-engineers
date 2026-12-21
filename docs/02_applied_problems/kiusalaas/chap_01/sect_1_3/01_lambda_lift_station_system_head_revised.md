@@ -158,31 +158,155 @@ The lambda inside `operating_point` is useful because it adapts the existing fun
 Verify that the `system_head()` function correctly calculates the total
 system head for a range of valid hydraulic conditions.
 
-| Test ID | Static Head (ft) | Resistance Coefficient | Flow Rates (gpm) | Expected Result |
-| --- | ---: | ---: | --- | --- |
-| VT-01 | 25 | 0.00004 | `[0]` | `{0: 25.0}` |
-| VT-02 | 25 | 0.00004 | `[500, 1000]` | `{500: 35.0, 1000: 65.0}` |
-| VT-03 | 25 | 0.00004 | `[500, 750, 1000, 1250, 1500]` | `{500: 35.0, 750: 47.5, 1000: 65.0, 1250: 87.5, 1500: 115.0}` |
-| VT-04 | 25 | 0 | `[500, 1000]` | `{500: 25.0, 1000: 25.0}` |
-| VT-05 | -10 | 0.00004 | `[1000]` | `{1000: 30.0}` |
-| VT-06 | 0 | 0.00004 | `[1000]` | `{1000: 40.0}` |
+| Test ID | Static Head (ft) | Resistance Coefficient | Flow Rates (gpm) | Expected Result | Completed |
+| --- | ---: | ---: | --- | --- | :---: |
+| VT-01 | 25 | 0.00004 | `[0]` | `{0: 25.0}` | [x] |
+| VT-02 | 25 | 0.00004 | `[500, 1000]` | `{500: 35.0, 1000: 65.0}` | [x] |
+| VT-03 | 25 | 0.00004 | `[500, 750, 1000, 1250, 1500]` | `{500: 35.0, 750: 47.5, 1000: 65.0, 1250: 87.5, 1500: 115.0}` | [x] |
+| VT-04 | 25 | 0 | `[500, 1000]` | `{500: 25.0, 1000: 25.0}` | [x] |
+| VT-05 | -10 | 0.00004 | `[1000]` | `{1000: 30.0}` | [x] |
+| VT-06 | 0 | 0.00004 | `[1000]` | `{1000: 40.0}` | [x] |
+
+#### Test Commands
+
+Execute each command individually in the Spyder IPython console.
+Compare the returned dictionary against the expected result before
+marking the test as completed.
+
+**VT-01 — Zero flow rate**
+
+```python
+system_head(25, 0.00004, [0])
+```
+
+**VT-02 — Multiple flow rates**
+
+```python
+system_head(25, 0.00004, [500, 1000])
+```
+
+**VT-03 — Complete system curve**
+
+```python
+system_head(25, 0.00004, [500, 750, 1000, 1250, 1500])
+```
+
+**VT-04 — Zero system resistance**
+
+```python
+system_head(25, 0, [500, 1000])
+```
+
+**VT-05 — Negative static head**
+
+```python
+system_head(-10, 0.00004, [1000])
+```
+
+**VT-06 — Zero static head**
+
+```python
+system_head(0, 0.00004, [1000])
+```
+
+---
 
 ### 2. Invalid Input Tests
 
 Verify that the function raises the appropriate exceptions when
 invalid parameters are provided.
 
-| Test ID | Static Head | Resistance Coefficient | Flow Rates | Expected Exception |
-| --- | --- | --- | --- | --- |
-| VT-07 | 25 | -0.00004 | `[500]` | `ValueError` |
-| VT-08 | 25 | 0.00004 | `[-500]` | `ValueError` |
-| VT-09 | 25 | 0.00004 | `[]` | `ValueError` |
-| VT-10 | 25 | 0.00004 | `["500"]` | `TypeError` |
-| VT-11 | `"25"` | 0.00004 | `[500]` | `TypeError` |
-| VT-12 | 25 | `"0.00004"` | `[500]` | `TypeError` |
-| VT-13 | 25 | 0.00004 | `500` | `TypeError` |
-| VT-14 | 25 | 0.00004 | `[500, "1000"]` | `TypeError` |
-| VT-15 | 25 | 0.00004 | `[500, -1000]` | `ValueError` |
+| Test ID | Static Head | Resistance Coefficient | Flow Rates | Expected Exception | Completed |
+| --- | --- | --- | --- | --- | :---: |
+| VT-07 | 25 | -0.00004 | `[500]` | `ValueError` | [x] |
+| VT-08 | 25 | 0.00004 | `[-500]` | `ValueError` | [x] |
+| VT-09 | 25 | 0.00004 | `[]` | `ValueError` | [x] |
+| VT-10 | 25 | 0.00004 | `["500"]` | `TypeError` | [x] |
+| VT-11 | `"25"` | 0.00004 | `[500]` | `TypeError` | [x] |
+| VT-12 | 25 | `"0.00004"` | `[500]` | `TypeError` | [x] |
+| VT-13 | 25 | 0.00004 | `500` | `TypeError` | [x] |
+| VT-14 | 25 | 0.00004 | `[500, "1000"]` | `TypeError` | [x] |
+| VT-15 | 25 | 0.00004 | `[500, -1000]` | `ValueError` | [x] |
+
+#### Test Commands
+
+Execute each command individually in the Spyder IPython console.
+An exception is the expected behavior for these tests.
+
+Verify that both the exception type and the associated error message
+are appropriate before marking the test as completed.
+
+**VT-07 — Negative system resistance**
+
+```python
+system_head(25, -0.00004, [500])
+```
+
+Expected exception: `ValueError`
+
+**VT-08 — Negative flow rate**
+
+```python
+system_head(25, 0.00004, [-500])
+```
+
+Expected exception: `ValueError`
+
+**VT-09 — Empty flow rate list**
+
+```python
+system_head(25, 0.00004, [])
+```
+
+Expected exception: `ValueError`
+
+**VT-10 — Nonnumeric flow rate**
+
+```python
+system_head(25, 0.00004, ["500"])
+```
+
+Expected exception: `TypeError`
+
+**VT-11 — Nonnumeric static head**
+
+```python
+system_head("25", 0.00004, [500])
+```
+
+Expected exception: `TypeError`
+
+**VT-12 — Nonnumeric resistance coefficient**
+
+```python
+system_head(25, "0.00004", [500])
+```
+
+Expected exception: `TypeError`
+
+**VT-13 — Flow rate provided as a scalar instead of a list**
+
+```python
+system_head(25, 0.00004, 500)
+```
+
+Expected exception: `TypeError`
+
+**VT-14 — Mixed numeric and nonnumeric flow rates**
+
+```python
+system_head(25, 0.00004, [500, "1000"])
+```
+
+Expected exception: `TypeError`
+
+**VT-15 — Mixed positive and negative flow rates**
+
+```python
+system_head(25, 0.00004, [500, -1000])
+```
+
+Expected exception: `ValueError`
 
 ### 3. Hydraulic Verification Criteria
 
@@ -230,13 +354,13 @@ assert isclose(
 
 The function is considered successfully implemented when:
 
-- [ ] All valid input tests produce the expected results.
-- [ ] All invalid input tests raise the appropriate exceptions.
-- [ ] All calculated results satisfy the hydraulic relationships.
-- [ ] The returned object is a dictionary.
-- [ ] Each dictionary key represents a provided flow rate.
-- [ ] Each dictionary value represents the corresponding system head.
-- [ ] The function uses an inline lambda expression with `map()`.
-- [ ] The function uses `zip()` to associate flow rates with system heads.
-- [ ] Calculated values satisfy the specified numerical tolerances.
-- [ ] The implementation is consistent with the function docstring.
+- [x] All valid input tests produce the expected results.
+- [x] All invalid input tests raise the appropriate exceptions.
+- [x] All calculated results satisfy the hydraulic relationships.
+- [x] The returned object is a dictionary.
+- [x] Each dictionary key represents a provided flow rate.
+- [x] Each dictionary value represents the corresponding system head.
+- [x] The function uses an inline lambda expression with `map()`.
+- [x] The function uses `zip()` to associate flow rates with system heads.
+- [x] Calculated values satisfy the specified numerical tolerances.
+- [x] The implementation is consistent with the function docstring.
