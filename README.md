@@ -8,7 +8,7 @@
 
 ## Overview
 
-This repository documents an independent study of numerical methods, engineering mathematics, scientific computing, and their applications to engineering and scientific problems.
+This repository documents an independent study of numerical methods, engineering mathematics, computational thinking, scientific computing, and their applications to engineering and scientific problems.
 
 The objective is to develop a practical understanding of numerical algorithms, their mathematical foundations, computational implementation, numerical behavior, and applicability to real-world problems.
 
@@ -38,11 +38,30 @@ The study draws upon multiple academic references to investigate numerical metho
 
 Although this reference uses MATLAB, numerical implementations within this repository are developed primarily in Python.
 
+### Introduction to Computation and Programming Using Python: With Application to Computational Modeling and Understanding Data
+
+- **Author:** John V. Guttag
+- **Edition:** Third Edition
+- **Publisher:** MIT Press
+- **Publication Year:** 2021
+
+This reference complements the numerical methods textbooks by developing computational thinking, algorithm design, abstraction, computational complexity, testing and debugging, probability, statistics, simulation, optimization, and introductory machine learning. Its emphasis on computational modeling supports the development and verification of independent scientific and engineering investigations.
+
+### Complementary Roles of the References
+
+| Reference | Primary emphasis within this study |
+|---|---|
+| Kiusalaas | Numerical algorithms and their implementation in Python |
+| Gilat and Subramaniam | Numerical mathematics, engineering applications, and alternative formulations |
+| Guttag | Computational thinking, algorithm design, stochastic modeling, and data analysis |
+
 ### Reference-Based Study
 
 Each textbook is studied independently according to its chapter and lesson progression.
 
 Where numerical methods overlap between references, alternative formulations, computational procedures, assumptions, and implementation approaches may be compared.
+
+Guttag is studied alongside the numerical methods references to strengthen computational foundations and introduce complementary topics in probability, statistics, simulation, and data-driven modeling. Topics may be integrated into applied investigations where appropriate.
 
 Additional textbooks, academic publications, and technical references may be incorporated as the study progresses.
 
@@ -51,6 +70,8 @@ Additional textbooks, academic publications, and technical references may be inc
 - Strengthen proficiency in Python for scientific computing.
 - Develop an understanding of numerical approximation techniques.
 - Strengthen mathematical and computational reasoning.
+- Develop computational abstraction, algorithm design, and complexity analysis.
+- Investigate probability, statistical estimation, and stochastic simulation as foundations for uncertainty-aware modeling.
 - Translate mathematical formulations into computational algorithms.
 - Implement fundamental numerical methods independently.
 - Investigate numerical accuracy, stability, and convergence.
@@ -63,7 +84,7 @@ Additional textbooks, academic publications, and technical references may be inc
 
 ## Scope of Study
 
-The scope encompasses fundamental and advanced numerical methods encountered throughout the academic references.
+The scope encompasses fundamental and advanced numerical methods, computational science concepts, and statistical modeling techniques encountered throughout the academic references.
 
 | Subject | Areas of Investigation |
 |---|---|
@@ -79,6 +100,11 @@ The scope encompasses fundamental and advanced numerical methods encountered thr
 | Partial differential equations | Spatial and time-dependent numerical models |
 | Eigenvalue analysis | Eigenvalues, eigenvectors, and system behavior |
 | Numerical optimization | Objective functions and numerical search methods |
+| Computational thinking | Abstraction, decomposition, recursion, and algorithm design |
+| Computational complexity | Algorithm efficiency, scalability, and resource requirements |
+| Probability and statistics | Random variables, distributions, sampling, and statistical inference |
+| Stochastic simulation | Random processes, Monte Carlo methods, and uncertainty propagation |
+| Computational data analysis | Experimental data, statistical estimation, and introductory machine learning |
 
 Individual textbook studies may follow different sequences and levels of mathematical detail.
 
@@ -104,6 +130,8 @@ Textbook exercises provide the theoretical and computational foundation. Indepen
 | Eigenvalue analysis | System stability and modal analysis |
 | Numerical optimization | Pump scheduling and infrastructure design |
 | Numerical error analysis | Model accuracy and computational reliability |
+| Stochastic simulation | Uncertainty in hydraulic parameters and infrastructure performance |
+| Statistical estimation | Sensor data analysis and model parameter estimation |
 
 ### Independent Applied Investigations
 
@@ -119,6 +147,7 @@ Independent investigations may include:
 | Chlorine decay and mixing | Differential equations and mass balance |
 | Hydraulic network analysis | Systems of linear and nonlinear equations |
 | Infrastructure optimization | Numerical optimization and sensitivity analysis |
+| Hydraulic parameter uncertainty | Probability distributions, sampling, and Monte Carlo simulation |
 
 These investigations represent potential areas of study rather than completed or validated engineering models.
 
@@ -151,6 +180,17 @@ The objective is not simply to solve an engineering problem, but to understand t
 - Scientific visualization
 - Modular algorithm development
 - Computational troubleshooting
+
+### Computational Science and Statistical Modeling
+
+- Computational abstraction and problem decomposition
+- Algorithm design and complexity analysis
+- Testing and debugging
+- Probability and random variables
+- Sampling and statistical estimation
+- Stochastic and Monte Carlo simulation
+- Experimental data analysis
+- Introductory machine learning
 
 ### Engineering Mathematics
 
@@ -271,6 +311,8 @@ Each major numerical method will generally follow the following learning sequenc
 8. Compare alternative methods where appropriate.
 9. Document observations and lessons learned.
 10. Identify and investigate potential engineering applications.
+
+For computational science topics that do not involve a specific numerical method, the study sequence may instead emphasize problem formulation, algorithm design, testing, computational complexity, statistical assumptions, and experimental evaluation.
 
 Not every introductory exercise requires the complete verification process. The level of documentation should be proportional to the complexity and significance of the numerical method.
 
@@ -400,7 +442,7 @@ The repository represents an evolving record of computational engineering knowle
 
 ## Academic Integrity and Attribution
 
-This repository is an independent educational project informed by the published works of Jaan Kiusalaas, Amos Gilat, Vish Subramaniam, and other academic and technical references.
+This repository is an independent educational project informed by the published works of Jaan Kiusalaas, Amos Gilat, Vish Subramaniam, John V. Guttag, and other academic and technical references.
 
 All intellectual property associated with referenced publications remains with its respective copyright holders.
 
@@ -418,4 +460,4 @@ They are not certified or validated production engineering tools and should not 
 
 ---
 
-**Focus Areas:** Numerical Methods | Engineering Mathematics | Scientific Computing | Computational Engineering | Python | Fluid Dynamics | Infrastructure Modeling
+**Focus Areas:** Numerical Methods | Engineering Mathematics | Computational Science | Scientific Computing | Computational Engineering | Python | Statistical Modeling | Fluid Dynamics | Infrastructure Modeling
