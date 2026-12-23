@@ -38,14 +38,14 @@ def find_cube_root(num: int) -> str:
     # initial variables
     ans = 0
     
-    # Logic
+    # Exhaustive Enumeration (Logic)
     while ans**3 < abs(num):
         ans += 1
     
     # validation
     if ans**3 != abs(num):
         raise ValueError(
-            f"{num} is not a perfect cube and has no solution")
+            f"{num} is not a perfect cube and has no integer number solution")
     
     # return solution
     if num < 0:
