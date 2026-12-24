@@ -68,7 +68,7 @@ print(i)
 
 # %% 3. Determine if number is a prime number
 
-def is_prime(num: int) -> bool | tuple[bool, int]:
+def is_prime_smallest_divisor(num: int) -> bool | tuple[bool, int]:
     """
     Determines whether an integer is prime.
 
