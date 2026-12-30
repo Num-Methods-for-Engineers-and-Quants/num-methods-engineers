@@ -181,17 +181,40 @@ Matplotlib may be used for optional visualization extensions.
 
 Do not use specialized portfolio analysis or financial modeling libraries for the primary challenge.
 
-### 5.2 Securities
+### 5.2 Securities and Market Benchmarks
 
-Retrieve historical stock prices for the following securities:
+Retrieve historical adjusted closing prices for the following 15 stocks and two exchange-traded funds (ETFs).
 
-| Symbol | Company |
-| --- | --- |
-| AAPL | Apple Inc. |
-| MSFT | Microsoft Corporation |
-| GOOG | Alphabet Inc., Class C |
+#### Individual Stocks
 
-The implementation should allow additional securities to be included without changing the calculation functions.
+| Symbol | Company | Sector |
+| --- | --- | --- |
+| AAPL | Apple Inc. | Technology |
+| MSFT | Microsoft Corporation | Technology |
+| GOOG | Alphabet Inc., Class C | Communication Services |
+| NVDA | NVIDIA Corporation | Technology |
+| AMZN | Amazon.com Inc. | Consumer Discretionary |
+| JPM | JPMorgan Chase & Co. | Financials |
+| BRK-B | Berkshire Hathaway Inc., Class B | Financials |
+| XOM | Exxon Mobil Corporation | Energy |
+| JNJ | Johnson & Johnson | Healthcare |
+| PG | Procter & Gamble Co. | Consumer Staples |
+| CAT | Caterpillar Inc. | Industrials |
+| AWK | American Water Works Company Inc. | Utilities |
+| WM | Waste Management Inc. | Industrials |
+| NEE | NextEra Energy Inc. | Utilities |
+| WMT | Walmart Inc. | Consumer Staples |
+
+#### Market Benchmarks
+
+| Symbol | Fund | Purpose |
+| --- | --- | --- |
+| SPY | SPDR S&P 500 ETF Trust | Broad US equity market benchmark |
+| QQQ | Invesco QQQ Trust | Nasdaq-100 benchmark |
+
+Apply the same return and volatility calculations to all 17 securities. Include both ETFs in the summary, but identify individual-stock extrema separately from benchmark results. The ETFs are benchmark proxies, not individual stocks. These securities are selected for educational comparison, not as investment recommendations.
+
+Use Yahoo Finance ticker syntax (`BRK-B`, not `BRK.B`). The implementation should allow additional securities to be included without changing the calculation functions.
 
 ### 5.3 Analysis Period
 
@@ -223,7 +246,12 @@ import yfinance as yf
 
 # Analysis configuration
 
-tickers = ["AAPL", "MSFT", "GOOG"]
+tickers = [
+    "AAPL", "MSFT", "GOOG", "NVDA", "AMZN",
+    "JPM", "BRK-B", "XOM", "JNJ", "PG",
+    "CAT", "AWK", "WM", "NEE", "WMT",
+    "SPY", "QQQ"
+]
 
 start_date = "2025-01-01"
 end_date = "2026-01-01"
@@ -306,13 +334,13 @@ prices_df
 
 The resulting DataFrame should have the following conceptual structure:
 
-| Date | AAPL | MSFT | GOOG |
-| --- | ---: | ---: | ---: |
-| First trading day | Price | Price | Price |
-| Second trading day | Price | Price | Price |
-| Third trading day | Price | Price | Price |
-| ... | ... | ... | ... |
-| Final trading day | Price | Price | Price |
+| Date | AAPL | MSFT | ... | SPY | QQQ |
+| --- | ---: | ---: | --- | ---: | ---: |
+| First trading day | Price | Price | ... | Price | Price |
+| Second trading day | Price | Price | ... | Price | Price |
+| Third trading day | Price | Price | ... | Price | Price |
+| ... | ... | ... | ... | ... | ... |
+| Final trading day | Price | Price | ... | Price | Price |
 
 Each row shall represent a trading day, and each column shall represent an individual security.
 
@@ -472,7 +500,7 @@ volatility
 
 ### FR-08 — Construct Summary DataFrame
 
-Construct a new DataFrame containing one row for each stock.
+Construct a new DataFrame containing one row for each security.
 
 The summary DataFrame shall contain the following columns:
 
@@ -481,7 +509,7 @@ The summary DataFrame shall contain the following columns:
 | `Average Daily Return` | Arithmetic mean of daily returns |
 | `Daily Volatility` | Sample standard deviation of daily returns |
 
-The stock ticker symbols shall serve as the DataFrame index.
+The security ticker symbols shall serve as the DataFrame index.
 
 Suggested variable name:
 
@@ -515,7 +543,7 @@ Using the calculated summary statistics, identify:
 - The stock with the highest daily volatility.
 - The stock with the lowest daily volatility.
 
-Provide a brief written interpretation of the results.
+Compare the individual-stock results with SPY and QQQ. Provide a brief written interpretation of the results.
 
 Do not assume that the security with the highest historical average return represents the best future investment.
 
@@ -654,6 +682,9 @@ Stock
 AAPL                x.xxxxxx            x.xxxxxx
 MSFT                x.xxxxxx            x.xxxxxx
 GOOG                x.xxxxxx            x.xxxxxx
+...                 ...                 ...
+SPY                 x.xxxxxx            x.xxxxxx
+QQQ                 x.xxxxxx            x.xxxxxx
 ```
 
 Do not hard-code expected historical return or volatility values.
@@ -724,7 +755,7 @@ Compare the manually calculated results against the Python implementation.
 
 | Test ID | Test Description | Expected Result | Completed |
 | --- | --- | --- | --- |
-| IV-01 | Number of price columns | 3 | ☐ |
+| IV-01 | Number of price columns | `len(tickers)` (17 for initial configuration) | ☐ |
 | IV-02 | Missing price observations | 0 | ☐ |
 | IV-03 | All prices positive and finite | True | ☐ |
 | IV-04 | Date index chronological | True | ☐ |
@@ -766,7 +797,7 @@ Use the deterministic verification dataset.
 
 | Test ID | Test Description | Expected Result | Completed |
 | --- | --- | --- | --- |
-| OV-01 | Summary DataFrame dimensions | (3, 2) | ☐ |
+| OV-01 | Summary DataFrame dimensions | `(len(tickers), 2)` (17, 2 for initial configuration) | ☐ |
 | OV-02 | Missing summary statistics | 0 | ☐ |
 | OV-03 | Negative volatility values | 0 | ☐ |
 | OV-04 | Stock symbols used as index | True | ☐ |
