@@ -7,7 +7,7 @@ import yfinance as yf
 def download_stocks(ticker_lst: list[str],
                     start_date: str ='2020-01-01',
                     end_date:str = '2026-12-31'
-                    ) -> pd.DataFrame:
+                    ) -> pd.DataFrame | None:
     """
     Download list of stocks between provided dates. returns as a pandas dataframe.
 
@@ -29,4 +29,17 @@ def download_stocks(ticker_lst: list[str],
     ValueError:
         Checks the list contains values.
     """
-    pass
+    # Validation
+    if len(ticker_lst) == 0:
+        raise ValueError('Ticker list must contain data')
+    for ticker in ticker_lst:
+        if not isinstance(ticker, str):
+            raise TypeError('Data within list must be strings')
+    if not isinstance(start_date, str):
+        raise TypeError('Start date must be a string in format XXXX-XX-XX')
+    if not isinstance(end_date, str):
+        raise TypeError('End date must be a string in format XXXX-XX-XX')
+
+    # Logic & Return
+    df = yf.download(ticker_lst,start_date, end_date, progress=False)
+    return df
