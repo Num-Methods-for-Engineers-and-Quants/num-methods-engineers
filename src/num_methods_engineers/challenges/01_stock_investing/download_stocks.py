@@ -25,9 +25,16 @@ def download_stocks(ticker_lst: list[str],
     Raises
     ------
     TypeError:
-        Checks the variables are a list and two strings.
+        Verify ticker_lst is a list
+        Verify each ticker is a string
+        Verify start_date and end_date are strings
     ValueError:
         Checks the list contains values.
+        Verify each ticker is not blank
+        Validate the exact date formats
+        Validate the actual calendar dates
+        Verify start_date precedes end_date
+        Validate the returned data
     """
     # Validation
     if len(ticker_lst) == 0:
